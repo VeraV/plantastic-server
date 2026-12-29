@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const UserModel = require("../models/User.model");
 const ShoppingListModel = require("../models/ShoppingList.model");
 const { isAuthenticated } = require("../middleware/jwt.middleware");
+const { tokenSecret } = require("../config/env");
 
 router.post("/signup", async (req, res) => {
   const { email, password, name } = req.body;
@@ -100,7 +101,7 @@ router.post("/login", async (req, res) => {
     };
 
     // Create and sign the token
-    const authToken = jwt.sign(payload, process.env.TOKEN_SECRET, {
+    const authToken = jwt.sign(payload, tokenSecret, {
       algorithm: "HS256",
       expiresIn: "6h",
     });

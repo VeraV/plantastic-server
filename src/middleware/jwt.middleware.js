@@ -1,10 +1,11 @@
 const jwt = require("jsonwebtoken");
+const { tokenSecret } = require("../config/env");
 
 // Instantiate the JWT token validation middleware
 const isAuthenticated = (req, res, next) => {
   try {
     const token = req.headers.authorization.split(" ")[1];
-    const payload = jwt.verify(token, process.env.TOKEN_SECRET);
+    const payload = jwt.verify(token, tokenSecret);
     req.payload = payload;
 
     next();
