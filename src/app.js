@@ -1,8 +1,8 @@
 // ℹ️ Gets access to environment variables/settings
 // https://www.npmjs.com/package/dotenv
-require("dotenv").config();
+//require("dotenv").config();
 
-require("../db");
+//require("../db");
 const express = require("express");
 const app = express();
 const { isAuthenticated } = require("./middleware/jwt.middleware");

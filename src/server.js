@@ -1,8 +1,17 @@
 const { port } = require("./config/env");
+const connectDB = require("./config/db");
 const app = require("./app");
 
-// ℹ️ Sets the PORT for our app to have access to it. If no env has been set, we hard code it to 5005
+const start = async () => {
+  try {
+    await connectDB();
+    app.listen(port, () => {
+      console.log(`Server listening on http://localhost:${port}`);
+    });
+  } catch (err) {
+    console.error("Failed to start server:", err);
+    process.exit(1);
+  }
+};
 
-app.listen(port, () => {
-  console.log(`Server listening on http://localhost:${port}`);
-});
+start();
