@@ -40,7 +40,7 @@ router.patch("/:id", isAuthenticated, async (req, res) => {
     const updatedShoppingList = await ShoppingListModel.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true }
+      { new: true },
     );
     res.status(200).json(updatedShoppingList);
   } catch (error) {
